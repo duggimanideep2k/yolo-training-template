@@ -1,0 +1,39 @@
+# Generic YOLOv8 training configuration
+# Edit paths and hyperparameters to match your dataset and experiment.
+
+# Project metadata
+project_name: robotics_detection        # Top-level folder under the output_dir
+experiment_name: exp001                 # Subfolder for this specific run
+
+# Dataset layout (YOLO format: images + labels with identical filenames)
+data_dir: data/your_dataset_root        # Root of your dataset
+train_images_dir: data/your_dataset_root/images/train
+train_labels_dir: data/your_dataset_root/labels/train
+val_images_dir: data/your_dataset_root/images/val
+val_labels_dir: data/your_dataset_root/labels/val
+# Optional test split
+# test_images_dir: data/your_dataset_root/images/test
+# test_labels_dir: data/your_dataset_root/labels/test
+
+# Classes
+num_classes: 3
+class_names: ["object_a", "object_b", "object_c"]
+
+# Training
+img_size: 640                          # Input resolution (square)
+batch_size: 16
+epochs: 100
+model_name: yolov8n.pt                 # Starting checkpoint
+
+# Optimization hyperparameters
+lr0: 0.01
+weight_decay: 0.0005
+momentum: 0.937
+warmup_epochs: 3.0
+cos_lr: true
+
+# Output locations
+output_dir: runs
+
+# Advanced: provide an existing YOLO data YAML instead of auto-generating
+# data_yaml: path/to/data.yaml
